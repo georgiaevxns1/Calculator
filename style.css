@@ -13,17 +13,24 @@ body {
     border: 2px rgb(92, 90, 90) solid;
     border-radius: 20px;
     width: 400px;
-    height: 525px;
-    
+    height: 525px;   
 }
 
 .display {
     margin-top: 16px;
     border: 2px rgb(92, 90, 90) solid;
     border-radius: 10px;
-    width: 375px;
+    width: 350px;
     height: 100px;
     background-color: rgb(37, 37, 37);
+    color: white;
+    font-size: 52px;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 25px;
 }
 
 .rows {
@@ -39,23 +46,44 @@ body {
     flex-direction: column;
     gap: 16px;
 }
-.button0 {
+#button0 { 
     height: 80px;
     width: 174px;
     font-size: 32px;
-    border-radius: 10%;
+    border-radius: 10%; 
 }
-.button {
+
+.button,
+.equalBtn {
     height: 80px;
     width: 80px;
     font-size: 32px;
     border-radius: 20%; 
+        
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-feature-settings: "tnum" 1; */
 }
 
 .operator {
     background-color: orange;
+    height: 80px;
+    width: 80px;
+    font-size: 32px;
+    border-radius: 20%;
+
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
 }
 
 #buttonC {
     background-color: rgb(167, 162, 162);
+}
+
+#equals {
+    background-color: rgb(174, 43, 43);
 }
