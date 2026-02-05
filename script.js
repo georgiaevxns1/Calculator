@@ -8,32 +8,64 @@ let number1 = "";
 let number2 = "";
 let operator = "";
 
-function operate(x, y, operator) {
-    if (operator === "+") return add(x,y);
-    if (operator === "-") return subtract(x,y);
-    if (operator === "*") return multiply(x,y);
-    if (operator === "*") return divide(x,y);
+function operate(x, y) {
+    number1 = Number(number1)
+    number2 = Number(number2)
+    if (operator === "+") {
+        let result = add(number1, number2);
+        display.textContent = result;
+    } else if (operator === "-") {
+        let result = subtract(number1, number2);
+        display.textContent = result;
+    } else if (operator === "X") {
+        let result = multiply(number1, number2);
+        display.textContent = result;
+    } else if (operator === "÷") {
+        let result = divide(number1, number2);
+        display.textContent = result;
+    }
 }
 // we need to figure out how to get the inputs into the varaìiables
 // and into the functions 
 // we need to then be able to start again
 
 const display = document.querySelector('.display');
+const buttons = document.querySelectorAll('.button');
 
-const btn1 = document.querySelector('.btn1');
-btn1.addEventListener('click', () => {
-    number1 = 1; // ?????
-    
-});
-const btn2 = document.querySelector('.btn2');
-btn2.addEventListener('click', () => {
-    number1 = 2; // ?????
-});
-const btn3 = document.querySelector('.btn3');
-btn3.addEventListener('click', () => {
-    number1 = 3; /// ????
+buttons.forEach(button => {
+    button.addEventListener('click', function(button) {
+    if (operator === "") {
+        display.textContent += this.textContent;
+        number1 = display.textContent;    
+    } else if (operator === "+" || operator === "-" || operator === "X" || operator === "÷") {
+        if (number2 === "") {
+            display.textContent = "";
+        }
+        display.textContent += this.textContent;
+        number2 = display.textContent; 
+    }
+    });
 });
 
+const clear = document.querySelector("#buttonC");
+clear.addEventListener('click', function(e) {
+    display.textContent = "";
+    number1 = "";
+    number2 = "";
+    operator = "";
+});
+
+const operators = document.querySelectorAll('.operator');
+operators.forEach(button => {
+    button.addEventListener('click', function(button) {
+    operator = this.textContent;
+    });
+});
+
+const equalBtn = document.querySelector('.equalBtn');
+equalBtn.addEventListener('click', function(e) {
+    operate(number1, number2);
+});
 
 
 
