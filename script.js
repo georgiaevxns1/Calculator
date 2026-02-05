@@ -11,23 +11,25 @@ let operator = "";
 function operate(x, y) {
     number1 = Number(number1)
     number2 = Number(number2)
+    let result;
     if (operator === "+") {
-        let result = add(number1, number2);
-        display.textContent = result;
+        result = add(number1, number2);
     } else if (operator === "-") {
-        let result = subtract(number1, number2);
-        display.textContent = result;
+        result = subtract(number1, number2);
     } else if (operator === "X") {
-        let result = multiply(number1, number2);
-        display.textContent = result;
-    } else if (operator === "÷") {
-        let result = divide(number1, number2);
-        display.textContent = result;
+        result = multiply(number1, number2);
+    } else /* if (operator === "÷")  */{
+        result = divide(number1, number2);
     }
+    if (result % 1 !== 0) {
+        result = Number(result.toFixed(5));
+    }
+    if (operator === "÷" && number2 === 0) {
+        result = NaN;
+    } 
+    display.textContent = result;
+    return result;
 }
-// we need to figure out how to get the inputs into the varaìiables
-// and into the functions 
-// we need to then be able to start again
 
 const display = document.querySelector('.display');
 const buttons = document.querySelectorAll('.button');
@@ -58,16 +60,20 @@ clear.addEventListener('click', function(e) {
 const operators = document.querySelectorAll('.operator');
 operators.forEach(button => {
     button.addEventListener('click', function(button) {
+    if (operator !== "") {
+        operate(number1, number2);
+        number1 = operate(number1, number2);
+        number2 = "";
+    }
     operator = this.textContent;
     });
-});
+}); 
 
 const equalBtn = document.querySelector('.equalBtn');
 equalBtn.addEventListener('click', function(e) {
-    operate(number1, number2);
+    if (number1 !== "" && number2 !== "" && operator !== "") {
+        operate(number1, number2);
+    }
 });
-
-
-
 
 
